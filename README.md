@@ -49,3 +49,8 @@ The Field 101160 bread-roll amount is now linked to the UKB Field 20094 multiple
 The Refined grains bread-roll card now displays a dedicated UKB Field 20094 multiple-response block with all five choices (White, Mixed, Wholemeal, Seeded, Other). The amount selector for Field 101160 appears after a type is selected. The scoring gate remains the exact frozen rule: only a single White selection contributes the amount to the derived white-bread item. The runtime also normalizes the fixed selector metadata and the site uses V7.0.0 cache-busting and a visible build marker.
 
 For deployment, upload the ZIP contents directly to the repository root, preserve the existing `.github/workflows/pages.yml`, and confirm the live header displays V7.0.0. See `UPLOAD_TO_GITHUB.md` and `docs/QA_REPORT_V7.md`.
+
+
+## Organization Website
+
+GitHub Pages: https://mpu-li-omicslab.github.io/RWDID-website/
