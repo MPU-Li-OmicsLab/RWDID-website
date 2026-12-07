@@ -167,45 +167,10 @@ analyses and does not impute missing dietary responses.
     the CSV export control to save the calculated score summary when
     needed.
 
-## Website resources
-
--   **Calculator (`index.html`):** Dietary questionnaire, score
-    calculation, component-level results, and CSV export.
--   **Methods (`methods.html`):** Scoring formulas, component-specific
-    scoring parameters, and the binary and continuous coefficient sets.
--   **Analysis code (`resources.html`):** Research analysis scripts,
-    coefficient files, frozen scoring parameters, and supporting
-    quality-control materials.
--   **Input Guide (`input-guide.html`):** Field-specific response
-    instructions and notes on dietary questionnaire inputs.
--   **Questionnaire response mapping
-    (`docs/ukb_questionnaire_response_mapping.md`):** Response options
-    and coding information for the active dietary input fields.
-
-The calculator applies the frozen scoring parameters. It does not
-re-estimate restricted cubic spline models, refit Cox regression models,
-or perform statistical imputation. The cohort-level analysis scripts
-document the research procedures used to develop and evaluate the
-scoring framework. Re-running those analyses requires authorised UKB
-access and the corresponding project-specific data and upstream analysis
-outputs. Individual-level UKB records and participant-level scores are
-not included in this repository.
-
-## Data handling and privacy
-
-Dietary responses entered into the calculator are processed locally in
-the user's browser and are not uploaded to the website. The public
-repository contains the calculator source code, scoring parameters,
-aggregate model outputs, and supporting documentation; it does not
-contain individual-level UKB records.
-
 ## Interpretation
 
 The scores summarize the extent to which entered dietary information
 aligns with the component-specific intake intervals and weights in the
 current RWDID scoring specification. They should be interpreted in the
 context of the study population, dietary assessment instrument, and
-operational definitions used to develop the index. The calculator does
-not estimate an individual's probability of depression and is not
-intended for diagnosis, treatment decisions, or prescriptive dietary
-guidance.
+operational definitions used to develop the index.
