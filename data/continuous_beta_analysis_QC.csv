@@ -1,0 +1,17 @@
+﻿check,status,detail
+frozen_training_cohort_n,PASS,"Training cohort N = 76,578; frozen 70% training split."
+continuous_beta_model_events,PASS,"Incident depression events = 2,122."
+continuous_component_count,PASS,Exactly 15 continuous dietary component scores were used.
+continuous_component_scores_training_derived,PASS,Continuous component functions and P1-P99 support were frozen from the training-derived parameter set.
+all_15_continuous_scores_reconciled,PASS,All 15 imported component scores matched the frozen scoring functions in the supplied Step_04_2_3 QC.
+continuous_beta_coefficients_finite,PASS,All 15 continuous component beta estimates are finite.
+continuous_beta_coefficients_negative,PASS,All 15 continuous component beta estimates are negative.
+continuous_beta_sum,PASS,Algebraic denominator = -1.92824219565714.
+continuous_normalized_weights,PASS,Normalized continuous beta weights are non-negative and sum to one.
+continuous_beta_score_convexity,PASS,The beta-weighted continuous score is a convex weighted average and has theoretical range 0-1.
+binary_and_continuous_coefficients_separate,PASS,The continuous coefficient vector is stored separately from the binary RWDID coefficient vector.
+training_score_reconstruction,PASS,The supplied participant-level training score was reconstructed from 15 continuous component scores and continuous beta coefficients; maximum absolute difference was approximately 1.11e-15. Participant-level records are not published.
+continuous_beta_adjustment_model,PASS,The 15 continuous beta coefficients were estimated using the 21-covariate Model 2 adjustment set.
+continuous_beta_adjustment_covariate_count,PASS,21 adjustment covariates were specified.
+continuous_beta_model2_covariates_match_methods,PASS,The 21-variable vector matches the Model 2 specification in the study Methods.
+binary_and_continuous_beta_model_consistency,PASS,Binary and continuous component beta models use the same 21-covariate Model 2 adjustment set.

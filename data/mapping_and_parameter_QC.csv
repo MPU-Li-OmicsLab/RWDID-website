@@ -17,3 +17,9 @@ P1/P99 support reconciliation,True,Separate support file matches RWDID-C paramet
 Binary/continuous interval reconciliation,True,15 component order and intake anchors reconcile.
 Training score formula max absolute difference,1.2212453270876722e-15,Recomputed from participant-level training score file; not published.
 Bread-roll selector linkage,PASS,Field 101160 is gated by Field 20094 (Data-Coding 81); exact single White code 1 is reproduced from frozen Step_02_1_1.
+Continuous beta coefficient sum,-1.92824219565714,Denominator for the continuous-component beta-weighted RWDID-C formula from Step_04_2_3.
+Continuous beta coefficients estimated,15,15 independent continuous-component Cox coefficients; separate from the binary RWDID coefficients.
+Continuous beta model sample,76578,Frozen UKB training cohort; events=2122.
+Continuous normalized beta weights sum,1.0000000000000009,All 15 continuous beta estimates are negative; normalized weights are non-negative and sum to one.
+RWDID-C theoretical range,0–1,Continuous proportional component scores are weighted by their own normalized continuous beta coefficients.
+Continuous beta score reconstruction,PASS,Step_04_2_3 participant-level training score reconstructed from 15 continuous component scores and continuous betas; max absolute difference < 1.2e-15. Participant-level records are not included in the public repository.

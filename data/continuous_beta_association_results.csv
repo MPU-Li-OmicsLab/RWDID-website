@@ -1,0 +1,7 @@
+variable,Events_Total,hr_ci,p_value,hazard_ratio,ci_low,ci_high,p_value_numeric,term,model_n,model_events,analysis_cohort,adjustment_model,adjustment_covariate_count
+RWDID-C (per score increase),"2,122/76,578","0.15 (0.10, 0.21)",< 0.001,0.145403564993709,0.0994302112399183,0.212633529077646,0.0,diet_score,76578,2122,Frozen 70% training,Model 2,21
+T1,"934/25,526",Ref.,Ref.,,,,,,76578,2122,Frozen 70% training,Model 2,21
+T2,"633/25,526","0.72 (0.65, 0.79)",< 0.001,0.715354321889413,0.645996187557136,0.792159173231345,1.213079e-10,diet_score_tertileT2,76578,2122,Frozen 70% training,Model 2,21
+T3,"555/25,526","0.64 (0.58, 0.72)",< 0.001,0.644388085422845,0.578800602429131,0.717407692549459,1e-15,diet_score_tertileT3,76578,2122,Frozen 70% training,Model 2,21
+P for trend,,,< 0.001,,,,1e-16,diet_score_tertile_num,76578,2122,Frozen 70% training,Model 2,21
+Per 20% increment,"2,122/76,578","0.70 (0.65, 0.75)",< 0.001,0.699390415288466,0.651799286523777,0.750456410601685,0.0,diet_score_20,76578,2122,Frozen 70% training,Model 2,21

@@ -1,8 +1,8 @@
 {
-  "version": "2026-11-24",
+  "version": "2026-12-07-v8.1.0",
   "score_definitions": {
-    "RWDID": "Binary 0/1 component scores weighted by the 15 training-set Cox beta coefficients and divided by their algebraic sum.",
-    "RWDID_C": "Equal-weight sum of 15 continuous proportional component scores, each bounded between 0 and 1."
+    "RWDID": "Primary binary score: 15 binary component indicators weighted by their own training-derived mutually adjusted Cox beta coefficients from the 21-covariate Model 2, divided by the algebraic sum of those coefficients; theoretical range 0-1.",
+    "RWDID_C": "Continuous companion score: 15 continuous proportional component scores (0-1), each weighted by its own independently estimated training-derived mutually adjusted Cox beta coefficient from the same 21-covariate Model 2, divided by the algebraic sum of those 15 continuous beta coefficients; theoretical range 0-1."
   },
   "beta_sum": -1.6217920821267078,
   "beta_all_negative": true,
@@ -35,7 +35,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.10679582951934,
+      "continuous_beta_weight": 0.0553850702779296,
+      "continuous_beta_hazard_ratio": 0.898709144137904,
+      "continuous_beta_p_value": 0.0325167588084817,
+      "continuous_beta_p_fdr_bh": 0.121937845531806
     },
     {
       "order": 2,
@@ -65,7 +70,12 @@
         "scoring_function": "Linear adequacy ramp from training P1 to lower cutpoint; then 1",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.0434276044267451,
+      "continuous_beta_weight": 0.0225218618929481,
+      "continuous_beta_hazard_ratio": 0.957501870478643,
+      "continuous_beta_p_value": 0.436258536098552,
+      "continuous_beta_p_fdr_bh": 0.54532317012319
     },
     {
       "order": 3,
@@ -95,7 +105,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.176870109713266,
+      "continuous_beta_weight": 0.0917260861273647,
+      "continuous_beta_hazard_ratio": 0.837888611047027,
+      "continuous_beta_p_value": 0.0019695659846863,
+      "continuous_beta_p_fdr_bh": 0.0098478299234317
     },
     {
       "order": 4,
@@ -125,7 +140,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.078446741702797,
+      "continuous_beta_weight": 0.0406830334277913,
+      "continuous_beta_hazard_ratio": 0.924551298648199,
+      "continuous_beta_p_value": 0.121717750292654,
+      "continuous_beta_p_fdr_bh": 0.202862917154424
     },
     {
       "order": 5,
@@ -155,7 +175,12 @@
         "scoring_function": "Linear adequacy ramp from training P1 to lower cutpoint; then 1",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.0218993654542107,
+      "continuous_beta_weight": 0.0113571653517039,
+      "continuous_beta_hazard_ratio": 0.978338684766575,
+      "continuous_beta_p_value": 0.694673007560956,
+      "continuous_beta_p_fdr_bh": 0.801545777954949
     },
     {
       "order": 6,
@@ -185,7 +210,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.0667720748315979,
+      "continuous_beta_weight": 0.0346284688624616,
+      "continuous_beta_hazard_ratio": 0.935408380154016,
+      "continuous_beta_p_value": 0.175395062290027,
+      "continuous_beta_p_fdr_bh": 0.26309259343504
     },
     {
       "order": 7,
@@ -215,7 +245,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.123699083460548,
+      "continuous_beta_weight": 0.0641512169680486,
+      "continuous_beta_hazard_ratio": 0.883645704486863,
+      "continuous_beta_p_value": 0.0591284597290198,
+      "continuous_beta_p_fdr_bh": 0.126703842276471
     },
     {
       "order": 8,
@@ -245,7 +280,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.0813162633491612,
+      "continuous_beta_weight": 0.0421711875885222,
+      "continuous_beta_hazard_ratio": 0.921902081494377,
+      "continuous_beta_p_value": 0.0930741858766578,
+      "continuous_beta_p_fdr_bh": 0.174514098518733
     },
     {
       "order": 9,
@@ -275,7 +315,12 @@
         "scoring_function": "Linear adequacy ramp from training P1 to lower cutpoint; then 1",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.230553954197873,
+      "continuous_beta_weight": 0.119566906437965,
+      "continuous_beta_hazard_ratio": 0.794093589163746,
+      "continuous_beta_p_value": 0.0001645441877983,
+      "continuous_beta_p_fdr_bh": 0.0012340814084873
     },
     {
       "order": 10,
@@ -305,7 +350,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.0222517571005736,
+      "continuous_beta_weight": 0.0115399181444581,
+      "continuous_beta_hazard_ratio": 0.977993987124602,
+      "continuous_beta_p_value": 0.875070865207098,
+      "continuous_beta_p_fdr_bh": 0.875070865207098
     },
     {
       "order": 11,
@@ -335,7 +385,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.0983142859268489,
+      "continuous_beta_weight": 0.0509864819617971,
+      "continuous_beta_hazard_ratio": 0.906364001535602,
+      "continuous_beta_p_value": 0.0510378333806019,
+      "continuous_beta_p_fdr_bh": 0.126703842276471
     },
     {
       "order": 12,
@@ -365,7 +420,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.232690063812172,
+      "continuous_beta_weight": 0.120674707947086,
+      "continuous_beta_hazard_ratio": 0.792399128634308,
+      "continuous_beta_p_value": 0.046064720600484,
+      "continuous_beta_p_fdr_bh": 0.126703842276471
     },
     {
       "order": 13,
@@ -395,7 +455,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.542608762420289,
+      "continuous_beta_weight": 0.281400730490378,
+      "continuous_beta_hazard_ratio": 0.581229981897256,
+      "continuous_beta_p_value": 3.250912907e-07,
+      "continuous_beta_p_fdr_bh": 4.8763693613e-06
     },
     {
       "order": 14,
@@ -425,7 +490,12 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.0579924358858396,
+      "continuous_beta_weight": 0.030075286194054,
+      "continuous_beta_hazard_ratio": 0.943657085339724,
+      "continuous_beta_p_value": 0.320400027132142,
+      "continuous_beta_p_fdr_bh": 0.436909127907467
     },
     {
       "order": 15,
@@ -455,8 +525,114 @@
         "scoring_function": "Linear rise to 1 at lower cutpoint; 1 within interval; linear decline to training P99",
         "outside_support_rule": "Clamp intake to training-derived P1-P99 before applying the frozen function",
         "missing_rule": "NA; no imputation; total NA unless all 15 components observed"
-      }
+      },
+      "continuous_beta": -0.0446038638558781,
+      "continuous_beta_weight": 0.0231318783274926,
+      "continuous_beta_hazard_ratio": 0.956376262008649,
+      "continuous_beta_p_value": 0.750983487622925,
+      "continuous_beta_p_fdr_bh": 0.804625165310277
     }
   ],
-  "missing_rule": "No imputation. A total score is returned only when all 15 component intakes are available."
+  "missing_rule": "No imputation. A total score is returned only when all 15 component intakes are available.",
+  "continuous_beta_sum": -1.92824219565714,
+  "continuous_beta_all_negative": true,
+  "continuous_beta_normalized_weights_sum": 1.0000000000000009,
+  "continuous_beta_model_n": 76578,
+  "continuous_beta_model_events": 2122,
+  "continuous_beta_source": "Step_04_2_3/beta_coefficients_training.csv",
+  "continuous_beta_weight_source": "Step_04_2_3/beta_weight_audit.csv",
+  "continuous_beta_estimation": "Fifteen continuous component scores were entered simultaneously into a mutually adjusted Cox model using the 21-covariate Model 2 adjustment set in the frozen UK Biobank training cohort. Each coefficient represents the log hazard ratio per 1.0-unit increase in its corresponding 0-1 continuous component score. The coefficients are distinct from the binary RWDID coefficients.",
+  "model_specification": {
+    "adjustment_model": "Model 2",
+    "adjustment_covariate_count": 21,
+    "cohort": "Frozen UK Biobank 70% training cohort",
+    "training_n": 76578,
+    "incident_depression_events": 2122,
+    "covariates": [
+      "age_food",
+      "sex",
+      "ethnicity",
+      "education_attainment",
+      "twnsend",
+      "career",
+      "smoking_status",
+      "drink_status",
+      "bmi_group",
+      "physical_activity_proup",
+      "sedentary_group",
+      "household_income",
+      "energy_intake",
+      "central_obesity",
+      "triglycerides",
+      "hdl_cholesterol",
+      "t2diabetes_status_final",
+      "hypertension_status_final",
+      "dyslipidemia_status_final",
+      "cvd_status_final",
+      "all_cancer_status_final"
+    ],
+    "covariate_labels": [
+      "Age",
+      "Sex",
+      "Ethnicity",
+      "Educational attainment",
+      "Townsend deprivation index",
+      "Employment status",
+      "Smoking status",
+      "Alcohol-drinking status",
+      "BMI category",
+      "Physical-activity group",
+      "Sedentary-behavior group",
+      "Household income",
+      "Total energy intake",
+      "Central obesity",
+      "Triglycerides",
+      "HDL cholesterol",
+      "Type 2 diabetes",
+      "Hypertension",
+      "Dyslipidemia",
+      "Cardiovascular disease",
+      "Cancer status"
+    ],
+    "covariate_domains": [
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Demographic and lifestyle",
+      "Health-related",
+      "Health-related",
+      "Health-related",
+      "Health-related",
+      "Health-related",
+      "Health-related",
+      "Health-related",
+      "Health-related"
+    ],
+    "specification_note": "The same 21-covariate Model 2 adjustment set was used for the mutually adjusted binary- and continuous-component Cox beta models."
+  },
+  "binary_beta_model": {
+    "adjustment_model": "Model 2",
+    "adjustment_covariate_count": 21,
+    "training_n": 76578,
+    "incident_depression_events": 2122,
+    "coefficient_source": "data/beta_coefficients_training.csv"
+  },
+  "continuous_beta_model": {
+    "adjustment_model": "Model 2",
+    "adjustment_covariate_count": 21,
+    "training_n": 76578,
+    "incident_depression_events": 2122,
+    "coefficient_source": "data/beta_coefficients_training_continuous.csv",
+    "weight_audit_source": "data/beta_weight_audit_continuous.csv"
+  },
+  "binary_beta_estimation": "Fifteen binary component indicators were entered simultaneously into a mutually adjusted Cox model using the same 21-covariate Model 2 adjustment set in the frozen UK Biobank training cohort."
 }

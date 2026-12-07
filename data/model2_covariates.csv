@@ -1,0 +1,22 @@
+﻿order,model,variable,label,domain
+1,Model 2,age_food,Age,Demographic and lifestyle
+2,Model 2,sex,Sex,Demographic and lifestyle
+3,Model 2,ethnicity,Ethnicity,Demographic and lifestyle
+4,Model 2,education_attainment,Educational attainment,Demographic and lifestyle
+5,Model 2,twnsend,Townsend deprivation index,Demographic and lifestyle
+6,Model 2,career,Employment status,Demographic and lifestyle
+7,Model 2,smoking_status,Smoking status,Demographic and lifestyle
+8,Model 2,drink_status,Alcohol-drinking status,Demographic and lifestyle
+9,Model 2,bmi_group,BMI category,Demographic and lifestyle
+10,Model 2,physical_activity_proup,Physical-activity group,Demographic and lifestyle
+11,Model 2,sedentary_group,Sedentary-behavior group,Demographic and lifestyle
+12,Model 2,household_income,Household income,Demographic and lifestyle
+13,Model 2,energy_intake,Total energy intake,Demographic and lifestyle
+14,Model 2,central_obesity,Central obesity,Health-related
+15,Model 2,triglycerides,Triglycerides,Health-related
+16,Model 2,hdl_cholesterol,HDL cholesterol,Health-related
+17,Model 2,t2diabetes_status_final,Type 2 diabetes,Health-related
+18,Model 2,hypertension_status_final,Hypertension,Health-related
+19,Model 2,dyslipidemia_status_final,Dyslipidemia,Health-related
+20,Model 2,cvd_status_final,Cardiovascular disease,Health-related
+21,Model 2,all_cancer_status_final,Cancer status,Health-related

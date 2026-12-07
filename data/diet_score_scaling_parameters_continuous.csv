@@ -1,0 +1,16 @@
+parameter,value,definition
+sum_beta,-1.92824219565714,Algebraic sum of the 15 mutually adjusted Cox beta coefficients
+sum_absolute_beta,1.92824219565714,Sum of absolute values of the 15 beta coefficients
+diet_score_min_training,0.0728702041591265,Minimum beta-weighted score among complete 15-component training participants
+diet_score_max_training,1.0,Maximum beta-weighted score among complete 15-component training participants
+diet_score_mean_training,0.730715852695956,Mean beta-weighted score among complete 15-component training participants
+diet_score_sd_training,0.108016674997976,SD beta-weighted score among complete 15-component training participants
+tertile_cutpoint_1_training,0.691945908610266,Type-7 empirical 33.333rd percentile; upper boundary of T1
+tertile_cutpoint_2_training,0.781295979569028,Type-7 empirical 66.667th percentile; upper boundary of T2
+per20_increment_training,0.185425959168175,0.20 multiplied by the observed training score range
+quantile_type,7.0,R quantile type used for tertile thresholds
+n_training_rds,76578.0,Number of participants in the frozen Step_03_1_0 training RDS
+n_training_complete15,76578.0,Number with all 15 frozen continuous 0-1 component scores observed
+n_training_association_model,76578.0,Filled after the common complete-case association cohort is defined
+adjustment_model,Model 2,21-covariate fully adjusted Cox model used to estimate the continuous component beta coefficients
+adjustment_covariate_count,21,Number of covariates in the Model 2 adjustment set
