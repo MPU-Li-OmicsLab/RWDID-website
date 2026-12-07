@@ -7,7 +7,7 @@
   let items = [];
   let params = null;
   let latestResult = null;
-  const APP_VERSION = "7.0.0";
+  const APP_VERSION = "8.1.0";
   const BREAD_ROLL_SELECTOR_OPTIONS = Object.freeze([
     { code: "1", label: "White" },
     { code: "2", label: "Mixed" },
@@ -441,9 +441,9 @@
     latestResult = result;
     $("#results-panel").hidden = false;
     $("#rwdid-value").textContent = fmt(result.rwdid, 4);
-    $("#rwdidc-value").textContent = fmt(result.rwdid_c, 2);
+    $("#rwdidc-value").textContent = fmt(result.rwdid_c, 4);
     $("#rwdid-bar").style.width = `${result.rwdid * 100}%`;
-    $("#rwdidc-bar").style.width = `${result.rwdid_c / 15 * 100}%`;
+    $("#rwdidc-bar").style.width = `${result.rwdid_c * 100}%`;
 
     const tbody = $("#component-results-body");
     tbody.innerHTML = "";
@@ -453,9 +453,11 @@
         <td><span class="table-dot" style="background:var(--friendly-${(i % 13) + 1})"></span>${escapeHTML(c.display_name)}</td>
         <td>${fmt(c.intake, 3)}</td>
         <td>${c.binary_score}</td>
-        <td>${fmt(c.beta, 4)}</td>
-        <td>${fmt(c.normalised_weight * 100, 2)}%</td>
-        <td>${fmt(c.continuous_score, 3)}</td>`;
+        <td>${fmt(c.binary_beta, 4)}</td>
+        <td>${fmt(c.binary_normalised_weight * 100, 2)}%</td>
+        <td>${fmt(c.continuous_score, 3)}</td>
+        <td>${fmt(c.continuous_beta, 4)}</td>
+        <td>${fmt(c.continuous_normalised_weight * 100, 2)}%</td>`;
       tbody.appendChild(row);
     });
     $("#results-panel").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -464,14 +466,25 @@
   function downloadResults() {
     if (!latestResult) return;
     const rows = [
-      ["component_order", "component", "intake_portions_per_day", "RWDID_binary_score", "beta", "normalised_weight", "RWDID_C_component_score"],
+      [
+        "component_order", "component", "intake_portions_per_day",
+        "RWDID_binary_score", "RWDID_binary_beta_Model_2", "RWDID_binary_weight",
+        "RWDID_C_component_score", "RWDID_C_beta_Model_2", "RWDID_C_weight",
+        "RWDID_binary_weighted_contribution", "RWDID_C_weighted_contribution"
+      ],
       ...latestResult.components.map(c => [
-        c.order, c.food, c.intake, c.binary_score, c.beta, c.normalised_weight, c.continuous_score
+        c.order, c.food, c.intake,
+        c.binary_score, c.binary_beta, c.binary_normalised_weight,
+        c.continuous_score, c.continuous_beta, c.continuous_normalised_weight,
+        c.binary_weighted_contribution, c.continuous_weighted_contribution
       ]),
       [],
+      ["adjustment_model", "Model 2"],
+      ["adjustment_covariates_n", 21],
       ["RWDID", latestResult.rwdid],
       ["RWDID-C", latestResult.rwdid_c],
-      ["beta_sum", latestResult.beta_sum],
+      ["binary_beta_sum", latestResult.beta_sum],
+      ["continuous_beta_sum", latestResult.continuous_beta_sum],
       ["parameter_version", params.version]
     ];
     const csv = rows.map(row => row.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
@@ -532,7 +545,7 @@
         const intakes = collectIntakes();
         if (!intakes) throw new Error("Complete all questionnaire items before calculating.");
         const result = window.RWDIDScoring.calculateScores(intakes, params);
-        setStatus("Both dietary scores have been calculated.", "success");
+        setStatus("Both beta-weighted dietary scores have been calculated.", "success");
         renderResults(result);
       } catch (error) {
         setStatus(error.message, "error");
