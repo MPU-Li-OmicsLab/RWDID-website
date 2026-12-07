@@ -1,4 +1,18 @@
 # =============================================================================
+# CURRENT SCORING SPECIFICATION AND SOURCE SCOPE
+# The browser calculator applies the frozen 15-component binary RWDID and
+# continuous beta-weighted RWDID-C parameters supplied under ../data/.
+# Both coefficient sets were estimated in mutually adjusted Cox models using
+# the 21-covariate Model 2 adjustment set in the UK Biobank training cohort.
+#
+# This consolidated source snapshot includes the continuous proportional
+# component-score construction and its equal-weight 0-15 total as a separate
+# sensitivity score. That equal-weight total is not the beta-weighted RWDID-C.
+# The current continuous beta-weighted RWDID-C training and held-out validation
+# scripts are supplied separately in this directory.
+# =============================================================================
+
+# =============================================================================
 # RWDID COMPLETE ANALYSIS CODE
 # Single consolidated source file for the RWDID research pipeline
 # =============================================================================
@@ -7,8 +21,9 @@
 #   This single file brings together the supplied RWDID analysis source code:
 #   dietary item preparation, frozen 70/30 cohort split, Model 2 rotating
 #   lowest-risk references, final-15 item/portion audit, RCS20 interval
-#   derivation, final binary scoring, continuous RWDID-C scoring, training-only
-#   beta estimation, and held-out test validation.
+#   derivation, continuous proportional component scoring, binary RWDID
+#   estimation, and binary-score held-out validation. The separate continuous
+#   beta-weighted RWDID-C training and validation scripts are supplied alongside.
 #
 # WEB CALCULATOR VS. RESEARCH ANALYSIS
 #   - The GitHub Pages calculator is a static browser application. It applies
@@ -26,10 +41,9 @@
 #   06. Step_04_1_1_2_INTERVAL_RECONCILIATION: data-derived interval audit.
 #   07. Step_04_1_1_3_RCS20_OVERLAP: frozen 5%/10%/20% overlap variants.
 #   08. Step_04_1_1_4_FINAL_RCS_BINARY: final RCS diagnostics and binary score.
-#   09. Step_04_1_2_RWDID_C: continuous equal-weight RWDID-C (0-15).
-#   10. Step_04_2_1_BETA_WEIGHTED_TRAINING: training-only binary beta weights
-#       and beta-weighted RWDID (0-1).
-#   11. Step_04_2_2_HELDOUT_VALIDATION: frozen-parameter test-set validation.
+#   09. Step_04_1_2_RWDID_C: continuous proportional component scores and the separate equal-weight sensitivity total (0-15).
+#   10. Step_04_2_1_BETA_WEIGHTED_TRAINING: training-only Model 2 binary beta weights and beta-weighted RWDID (0-1).
+#   11. Step_04_2_2_HELDOUT_VALIDATION: frozen-parameter Model 2 test-set validation.
 #
 # RUNNING THE CONSOLIDATED FILE
 #   - Run from the UK Biobank project root, not from this GitHub Pages folder.
@@ -63,17 +77,23 @@
 # FROZEN ANALYSIS DESIGN
 #   - 15 final dietary components; no green leafy vegetables or high-fat dairy.
 #   - Binary RWDID: 15 frozen 0/1 component scores weighted by the 15
-#     mutually adjusted Model 3 Cox beta coefficients estimated in training.
-#   - Continuous RWDID-C: 15 proportional component scores (0-1), equally
-#     weighted and summed to 0-15.
+#     mutually adjusted Model 2 Cox beta coefficients estimated in training.
+#   - Continuous beta-weighted RWDID-C: 15 proportional component scores
+#     weighted by a separate set of 15 mutually adjusted Model 2 Cox beta
+#     coefficients; theoretical range 0-1.
+#   - The equal-weight sum of the 15 continuous component scores (0-15) is a
+#     separate sensitivity score and is not the beta-weighted RWDID-C.
 #   - The held-out test cohort does not re-estimate intervals, beta weights,
 #     tertile cutpoints, or per-20% scaling parameters.
 #   - Missing component intake is not imputed.
 #
 # SOURCE INTEGRITY
+#   The current continuous beta-weighted RWDID-C is estimated by the
+#   separate Step_04_2_3 training script; the Step_04_2_4 script applies
+#   those frozen Model 2 coefficients in the held-out test cohort.
 #   The source blocks below are delimited and labelled with their original
-#   filenames. Except for the explicitly documented SPLIT_DIR normalisation,
-#   source code is included as supplied. The consolidated file does not
+#   filenames. Except for the explicitly documented SPLIT_DIR normalisation and Model 2
+#   terminology harmonisation, source code is included as supplied. The consolidated file does not
 #   silently change model covariates, scoring intervals, beta estimates, or
 #   statistical specifications.
 #
@@ -1713,7 +1733,7 @@ message(
 # BEGIN ANALYSIS BLOCK 03/11: Step_03_1_0_MODEL2_REFERENCE
 # Source: Step_03_1_0_association_between_food_group_and_depression_70_30_MAIN_ROTATING_LOWEST_RISK_REFERENCE_V1.R
 # Provenance: Library source dated 2026-11-05
-# SHA256 of included block: 2680d715a0f5bf94627c65a8c732c2d72178b968dc8e1baa3f8d7865d3a352b6
+# Model terminology harmonised to the final Model 2 specification.
 ########################################################################################
 
 # Step_03_1_1 MAIN — Lowest-risk reference rotation (full script)
@@ -6573,7 +6593,7 @@ cat("============================================================\n")
 #
 # Key principles
 #   1. Use the exact frozen Step_03_1_0 70% training cohort; never re-split.
-#   2. Keep the exact 15 components and existing Model 3 covariates.
+#   2. Keep the exact 15 components and existing Model 2 covariates.
 #   3. Main Figure S4 RCS reference = median of the Step_03_1_0 lowest-risk
 #      category. The HR at this reference is exactly 1.
 #   4. Fit the original minimum-intake-reference model only for legacy
@@ -6588,7 +6608,7 @@ cat("============================================================\n")
 #
 # Frozen cohort and model framework
 #   - Exact Step_03_1_0 frozen 70% training RDS and participant-ID manifest;
-#   - 15 current food components and the established Model 3 covariates;
+#   - 15 current food components and the established Model 2 covariates;
 #   - training-only RCS and scoring; the 30% test cohort is not accessed;
 #   - P10/P50/P90 annotations and three-knot RCS diagnostics retained.
 #
@@ -6653,8 +6673,8 @@ PREDICTION_GRID_N <- 501L
 PREDICTION_SUPPORT_PROBS <- c(0.10, 0.90)
 RANGE_TOLERANCES <- c(0.05, 0.10, 0.20)
 
-# The original Model 3 adjustment set is retained without modification.
-MODEL3_COVARIATES <- c(
+# The original Model 2 adjustment set is retained without modification.
+MODEL2_COVARIATES <- c(
   "age_food",
   "sex",
   "ethnicity",
@@ -7455,7 +7475,7 @@ for (i in seq_len(nrow(FOOD_MAP))) {
   missing_vars <- setdiff(
     c(
       "depression_time", "depression_status",
-      food_var, category_var, MODEL3_COVARIATES
+      food_var, category_var, MODEL2_COVARIATES
     ),
     names(ukb_data_depression_rcs)
   )
@@ -7468,7 +7488,7 @@ for (i in seq_len(nrow(FOOD_MAP))) {
 
   required_vars <- unique(c(
     "depression_time", "depression_status",
-    food_var, category_var, MODEL3_COVARIATES
+    food_var, category_var, MODEL2_COVARIATES
   ))
 
   keep <- stats::complete.cases(
@@ -7601,7 +7621,7 @@ for (i in seq_len(nrow(FOOD_MAP))) {
   # Use a food-specific datadist so the reference point is the median of the
   # Step_03_1_0 lowest-risk category, not automatically zero/minimum intake.
   ddist <- rms::datadist(
-    fit_data[, unique(c(food_var, MODEL3_COVARIATES)), drop = FALSE]
+    fit_data[, unique(c(food_var, MODEL2_COVARIATES)), drop = FALSE]
   )
   ddist$limits["Adjust to", food_var] <- ref_value
   options(datadist = "ddist")
@@ -7611,7 +7631,7 @@ for (i in seq_len(nrow(FOOD_MAP))) {
   rcs_formula <- stats::as.formula(paste0(
     "survival::Surv(depression_time, depression_status == 1) ~ ",
     "rcs(", food_var, ", c(", knot_text, ")) + ",
-    paste(MODEL3_COVARIATES, collapse = " + ")
+    paste(MODEL2_COVARIATES, collapse = " + ")
   ))
 
   fit_rcs3 <- rms::cph(
@@ -7630,7 +7650,7 @@ for (i in seq_len(nrow(FOOD_MAP))) {
   # Match the original script's datadist source: the full frozen training
   # analytic cohort, not only the model-specific complete-case subset.
   ddist_legacy <- rms::datadist(
-    ukb_data_depression_rcs[, unique(c(food_var, MODEL3_COVARIATES)), drop = FALSE]
+    ukb_data_depression_rcs[, unique(c(food_var, MODEL2_COVARIATES)), drop = FALSE]
   )
   ddist_legacy$limits["Adjust to", food_var] <- legacy_reference_value
   options(datadist = "ddist_legacy")
@@ -12432,7 +12452,7 @@ cat("============================================================\n")
 # BEGIN ANALYSIS BLOCK 08/11: Step_04_1_1_4_FINAL_RCS_BINARY
 # Source: Step_04_1_1_4_RCS_analysis_between_food_and_depression_FINAL_B500_PARALLEL_BOOTSTRAP_5_10_20_FONT_REVISION.R
 # Provenance: Library source dated 2026-11-23
-# SHA256 of included block: 5bdcedc3279558f02ebfdcb6814bf75db35c2f10643ccc701f2533d73517e54d
+# Model terminology harmonised to the final Model 2 specification.
 ########################################################################################
 
 # =============================================================================
@@ -12442,7 +12462,7 @@ cat("============================================================\n")
 # Beta-weight estimation and weighted-score association remain in the separate
 # Step_04_2_1_beta_weighted_diet_score_training script.
 # The frozen V5.3 15-component intervals are imported; this script
-# re-fits Model 3 RCS curves and exports the full reviewer-facing Table Sx.
+# re-fits Model 2 RCS curves and exports the full reviewer-facing Table Sx.
 #
 # Run from the UK Biobank project root AFTER frozen Step_03_1_0 is available.
 # Inputs: frozen Step_03_1_0 training RDS/manifest, Model 2 rotating-reference
@@ -12558,8 +12578,8 @@ TAIL_MIN_N_P99_PLUS <- 50L
 TAIL_MIN_EVENTS_P99_PLUS <- 5L
 
 
-# The original Model 3 adjustment set is retained without modification.
-MODEL3_COVARIATES <- c(
+# The original Model 2 adjustment set is retained without modification.
+MODEL2_COVARIATES <- c(
   "age_food",
   "sex",
   "ethnicity",
@@ -13573,7 +13593,7 @@ summarise_bootstrap_cutoffs <- function(fit, food_var, pred_support,
          ": ", nrow(bc), " of ", BOOTSTRAP_B)
   }
 
-  # Each row is one participant-resampled Model 3 Cox/RCS curve. The SAME
+  # Each row is one participant-resampled Model 2 Cox/RCS curve. The SAME
   # bootstrap curve is evaluated at 5%, 10% and 20%; thresholds are not refit
   # separately and do not alter the original fitted model or scoring anchor.
   log_hr <- bc %*% t(X)
@@ -13896,7 +13916,7 @@ for (i in seq_len(nrow(FOOD_MAP))) {
   missing_vars <- setdiff(
     c(
       "depression_time", "depression_status",
-      food_var, category_var, MODEL3_COVARIATES
+      food_var, category_var, MODEL2_COVARIATES
     ),
     names(ukb_data_depression_rcs)
   )
@@ -13909,7 +13929,7 @@ for (i in seq_len(nrow(FOOD_MAP))) {
 
   required_vars <- unique(c(
     "depression_time", "depression_status",
-    food_var, category_var, MODEL3_COVARIATES
+    food_var, category_var, MODEL2_COVARIATES
   ))
 
   keep <- stats::complete.cases(
@@ -14021,7 +14041,7 @@ for (i in seq_len(nrow(FOOD_MAP))) {
   # Use a food-specific datadist so the reference point is the median of the
   # Step_03_1_0 lowest-risk category, not automatically zero/minimum intake.
   ddist <- rms::datadist(
-    fit_data[, unique(c(food_var, MODEL3_COVARIATES)), drop = FALSE]
+    fit_data[, unique(c(food_var, MODEL2_COVARIATES)), drop = FALSE]
   )
   ddist$limits["Adjust to", food_var] <- ref_value
   options(datadist = "ddist")
@@ -14031,7 +14051,7 @@ for (i in seq_len(nrow(FOOD_MAP))) {
   rcs_formula <- stats::as.formula(paste0(
     "survival::Surv(depression_time, depression_status == 1) ~ ",
     "rcs(", food_var, ", c(", knot_text, ")) + ",
-    paste(MODEL3_COVARIATES, collapse = " + ")
+    paste(MODEL2_COVARIATES, collapse = " + ")
   ))
 
   fit_rcs3 <- rms::cph(
@@ -19361,7 +19381,7 @@ cat("============================================================\n")
 # BEGIN ANALYSIS BLOCK 10/11: Step_04_2_1_BETA_WEIGHTED_TRAINING
 # Source: Step_04_2_1_beta_weighted_diet_score_training_V1_3_RCS_DATADIST_FIX(20261118-041346).R
 # Provenance: Library source dated 2026-11-18; current Step_04_2_1 V1.3 RCS/DATADIST fix
-# SHA256 of included block: 665f8763025cf8e2ba6dfc2789ef577a161599c75b030045deee7905cb6abc3a
+# Model terminology harmonised to the final Model 2 specification.
 ########################################################################################
 
 # =============================================================================
@@ -19373,7 +19393,7 @@ cat("============================================================\n")
 #   - Exact Step_03_1_0 70% training cohort (seed 20261103).
 #   - Final intervals, scoring rules and participant-level binary scores
 #     exported by Step_04_1_1_4.
-#   - Original Model 3 covariates and mutually adjusted 15-component Cox model.
+#   - Original Model 2 covariates and mutually adjusted 15-component Cox model.
 #
 # Separation of responsibilities:
 #   - Step_04_1_1 performs RCS, interval derivation, binary scoring and Table Sx.
@@ -19458,9 +19478,9 @@ EXPECTED_TRAIN_N <- 76578L
 EXPECTED_TEST_N <- 32819L
 EXPECTED_TOTAL_N <- EXPECTED_TRAIN_N + EXPECTED_TEST_N
 
-# Original Model 3 adjustment set retained from the uploaded script and
+# Original Model 2 adjustment set retained from the uploaded script and
 # Step_04_1_1 final RCS workflow.
-MODEL3_COVARIATES <- c(
+MODEL2_COVARIATES <- c(
   "age_food",
   "sex",
   "ethnicity",
@@ -19572,7 +19592,7 @@ ACTIVE_FOOD_MAP <- FOOD_MAP
 ACTIVE_SCORE_COLS <- ALL_SCORE_COLS
 N_COMPONENTS <- nrow(FOOD_MAP)
 N_PRIMARY_COMPONENTS <- N_COMPONENTS
-COVARS <- MODEL3_COVARIATES
+COVARS <- MODEL2_COVARIATES
 
 # Only these two components are direction-repaired in this sensitivity run.
 REPAIR_FOODS <- c("potatoes", "red_meats")
@@ -20487,11 +20507,11 @@ if (sum(complete_primary) == 0L) {
 }
 
 # -----------------------------------------------------------------------------
-# 5. Estimate mutually adjusted Model 3 Cox beta coefficients for all 15 V5.3.1
+# 5. Estimate mutually adjusted Model 2 Cox beta coefficients for all 15 V5.3.1
 #    components in the frozen TRAINING cohort only
 # -----------------------------------------------------------------------------
 
-message("\n[1/7] Estimating mutually adjusted Model 3 beta coefficients for all 15 components ...")
+message("\n[1/7] Estimating mutually adjusted Model 2 beta coefficients for all 15 components ...")
 
 beta_model_vars <- c(
   "depression_time", "depression_status", FOOD_VARS, COVARS
@@ -20539,7 +20559,7 @@ beta_formula <- make_survival_formula(FOOD_VARS, COVARS)
 fit_beta <- fit_cox_model(
   beta_formula,
   beta_model_data,
-  "mutually_adjusted_Model3_Cox_beta_model_all_15_V5_components"
+  "mutually_adjusted_Model2_Cox_beta_model_all_15_V5_components"
 )
 
 beta_tidy_all <- broom::tidy(
@@ -21210,7 +21230,7 @@ beta_results_plot <- beta_results %>%
 
 # Beta signs are estimated, not constrained. Negative beta means the
 # component's score=1 category is associated with lower hazard conditional
-# on other active components and Model 3 covariates; positive beta means the
+# on other active components and Model 2 covariates; positive beta means the
 # opposite. A diverging palette prevents a one-sided visual interpretation.
 if (!all(is.finite(beta_results_plot$estimate))) {
   stop_now("Non-finite beta estimates cannot be plotted.")
@@ -21543,7 +21563,7 @@ fit_rwdid_rcs_addon <- function(data, knots = NULL, reference_value,
   if (!is.data.frame(data) ||
       !all(c("depression_time", "depression_status", "diet_score", COVARS) %in%
            names(data))) {
-    stop_now("RCS input data are missing the outcome, RWDID, or Model 3 covariates.")
+    stop_now("RCS input data are missing the outcome, RWDID, or Model 2 covariates.")
   }
   if (nrow(data) < 100L ||
       sum(data$depression_status == 1, na.rm = TRUE) < 20L) {
@@ -22514,7 +22534,7 @@ readme_lines <- c(
   "- Values outside the defined score-1 interval receive 0; missing intake",
   "  remains NA and is not imputed.",
   "- Beta coefficients are estimated for all 15 binary components in one",
-  "  mutually adjusted Model 3 Cox model in the frozen 70% training cohort.",
+  "  mutually adjusted Model 2 Cox model in the frozen 70% training cohort.",
   "- Beta signs are estimated and reported without sign constraints.",
   "- FDR-BH and Bonferroni-adjusted P values are reported across the 15 betas.",
   "- The original formula is retained:",
@@ -22528,7 +22548,7 @@ readme_lines <- c(
   "- Tertiles T1/T2/T3; T1 is the reference.",
   "- P for trend uses tertile codes 1/2/3.",
   "- Per 20% increment is 20% of the observed training score range.",
-  "- All association models use the original 21 Model 3 covariates.",
+  "- All association models use the original 21 Model 2 covariates.",
   "- The forestplot layout, markers, axis ticks, and dimensions retain the",
   "  uploaded V1.4 script's established style.",
   "- The beta heatmap uses a diverging palette: green indicates negative beta",
@@ -22588,7 +22608,7 @@ cat(
 )
 cat("components in score: 15 (two repaired; 13 unchanged)\n")
 cat("Beta coefficients: ", length(beta_vector),
-    ", mutually adjusted Model 3 Cox, training only\n", sep = "")
+    ", mutually adjusted Model 2 Cox, training only\n", sep = "")
 cat("Sum beta denominator: ", format(beta_sum, digits = 12), "\n", sep = "")
 cat("Beta sign pattern: ", beta_sign_pattern, "\n", sep = "")
 cat("Score interpretation: ", diet_score_direction_note, "\n", sep = "")
@@ -22613,7 +22633,7 @@ cat("============================================================\n")
 # BEGIN ANALYSIS BLOCK 11/11: Step_04_2_2_HELDOUT_VALIDATION
 # Source: Step_04_2_2_beta_weighted_diet_score_test_validation_V1_4_RCS_DATADIST_FIX(6).R
 # Provenance: Library source dated 2026-11-16; current Step_04_2_2 V1.4 RCS/DATADIST fix
-# SHA256 of included block: 09e36e0da1323add9cacf9c2221440eaa0ba67952f517c356f0da5980bd7f922
+# Model terminology harmonised to the final Model 2 specification.
 ########################################################################################
 
 # =============================================================================
@@ -22632,7 +22652,7 @@ cat("============================================================\n")
 #      current Step_04_2_1 training script, plus its RCS rules and the source
 #      ranges exported by Step_04_1_1_4;
 #   3) applies those parameters unchanged to the held-out test cohort;
-#   4) fits the same four Model 3 Cox association specifications as Step_04_2_1;
+#   4) fits the same four Model 2 Cox association specifications as Step_04_2_1;
 #   5) exports validation results, diagnostics, figures, provenance, and QC.
 #
 # It DOES NOT:
@@ -22728,8 +22748,8 @@ EXPECTED_TRAIN_N <- 76578L
 EXPECTED_TEST_N <- 32819L
 EXPECTED_TOTAL_N <- EXPECTED_TRAIN_N + EXPECTED_TEST_N
 
-# Same 21 Model 3 covariates as the current Step_04_2_1 training script.
-MODEL3_COVARIATES <- c(
+# Same 21 Model 2 covariates as the current Step_04_2_1 training script.
+MODEL2_COVARIATES <- c(
   "age_food",
   "sex",
   "ethnicity",
@@ -22828,7 +22848,7 @@ FOOD_MAP <- tibble(
 )
 
 FOOD_VARS <- FOOD_MAP$model_var
-COVARS <- MODEL3_COVARIATES
+COVARS <- MODEL2_COVARIATES
 
 # -----------------------------------------------------------------------------
 # 1. Utility functions
@@ -23770,7 +23790,7 @@ write_csv_utf8(
 # 5. Define the common test association cohort and fit the same four Cox models
 # -----------------------------------------------------------------------------
 
-message("\n[4/8] Defining the test association cohort and fitting Model 3 Cox models ...")
+message("\n[4/8] Defining the test association cohort and fitting Model 2 Cox models ...")
 
 association_vars <- c(
   "depression_time",
@@ -23850,7 +23870,7 @@ write_csv_utf8(
 
 if (any(!covariate_variation$has_variation)) {
   stop_now(
-    "At least one Model 3 covariate has no variation in the held-out test ",
+    "At least one Model 2 covariate has no variation in the held-out test ",
     "association cohort: ",
     paste(
       covariate_variation$covariate[!covariate_variation$has_variation],
@@ -24511,7 +24531,7 @@ fit_rwdid_rcs_addon <- function(data, knots, reference_value,
   if (!is.data.frame(data) ||
       !all(c("depression_time", "depression_status", "diet_score", COVARS) %in%
            names(data))) {
-    stop_now("Test RCS input data are missing the outcome, RWDID, or Model 3 covariates.")
+    stop_now("Test RCS input data are missing the outcome, RWDID, or Model 2 covariates.")
   }
   if (!is.finite(reference_value) ||
       length(knots) != 3L ||
@@ -25279,7 +25299,7 @@ qc_checks <- c(
   "test_tertiles_use_frozen_training_cutpoints",
   "all_three_training_defined_test_tertiles_are_present",
   "all_three_test_tertiles_have_events",
-  "all_21_Model3_covariates_have_test_sample_variation",
+  "all_21_Model2_covariates_have_test_sample_variation",
   "continuous_tertile_trend_and_per20_models_fitted",
   "all_four_models_use_the_same_test_association_cohort",
   "test_forestplot_exists",
@@ -25427,7 +25447,7 @@ qc_detail <- c(
     paste(tertile_counts$events, collapse = "/")
   ),
   paste0(
-    "non-constant Model 3 covariates=",
+    "non-constant Model 2 covariates=",
     sum(covariate_variation$has_variation), "/",
     length(COVARS)
   ),
@@ -25510,7 +25530,7 @@ readme_lines <- c(
   "- T2 and T3 versus T1 using training-defined tertiles.",
   "- P for trend using training-defined tertile codes 1/2/3.",
   "- Per 20% increment of the training score range.",
-  "- All four models use the same 21 Model 3 covariates and common test sample.",
+  "- All four models use the same 21 Model 2 covariates and common test sample.",
   "- Cox ties = Efron; 95% confidence intervals.",
   "- Schoenfeld residual proportional-hazards diagnostics are exported.",
   "",
