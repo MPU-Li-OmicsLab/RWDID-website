@@ -1,20 +1,15 @@
-# Reproducibility and public release
+# Reproducibility
 
-This repository separates the user-facing calculator from the underlying research analysis code. The calculator applies frozen scoring parameters. Core R scripts document food-group construction, field mapping audits, RCS interval derivation, continuous proportional scoring and beta estimation.
+The website calculator uses frozen food-group definitions, intake intervals, continuous scoring functions, and Model 2-derived beta coefficients. The browser does not fit Cox or restricted cubic spline models.
 
-No individual-level UK Biobank records, EIDs or participant-level score files are included. The participant-level `beta_weighted_diet_score_training.csv` was used locally to validate the score formula and is deliberately excluded from the public repository. The analysis scripts require authorised access to the corresponding UK Biobank data and project inputs.
+## Model 2 beta-weighted parameters
 
-## Local preview
+Both the binary RWDID and continuous RWDID-C coefficient sets were estimated in the frozen UKB training cohort (N = 76,578; 2,122 incident depression events) using mutually adjusted Cox models with the same 21-covariate Model 2 adjustment set. The binary and continuous component coefficients were estimated separately and are published in separate files.
 
-```bash
-python -m http.server 8000
-```
+The held-out validation scripts apply the training-derived coefficients, score functions, and scaling parameters without re-estimating them in the test cohort.
 
-Open `http://localhost:8000`. Opening `index.html` directly may block JSON `fetch()` calls.
+## Public files
 
-## GitHub Pages
+The repository provides the coefficient tables, continuous normalized-weight audit, Model 2 covariate list, score scaling parameters, continuous component scoring parameters, and aggregate quality-control checks. Individual-level UKB data, participant identifiers, and participant-level score files are not included.
 
-1. Create a public repository and upload the contents of this folder.
-2. Set Settings → Pages → Source to **GitHub Actions**.
-3. Push to `main`; the included workflow exports the exact `cols4all::c4a("friendly13", 13)` palette and deploys the static site.
-4. Run `Rscript scripts/export_friendly13_palette.R` locally if you want to regenerate the palette file before deployment.
+Reproduction of the cohort-level analyses requires authorised UKB access and the project-specific preprocessed inputs listed in the analysis scripts.

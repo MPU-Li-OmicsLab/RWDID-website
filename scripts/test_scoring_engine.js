@@ -76,7 +76,7 @@ for (const [food, value] of Object.entries(expected)) {
   }
 }
 if (Math.abs(result.rwdid - 1) > 1e-10) throw new Error(`Expected RWDID=1.0, got ${result.rwdid}`);
-if (Math.abs(result.rwdid_c - 15) > 1e-10) throw new Error(`Expected RWDID-C=15.0, got ${result.rwdid_c}`);
+if (Math.abs(result.rwdid_c - 1) > 1e-10) throw new Error(`Expected beta-weighted RWDID-C=1.0, got ${result.rwdid_c}`);
 
 const bread = mapping.find(x => x.is_derived_bread_item === true);
 const whiteOnly = scoring.isDerivedItemIncluded(bread, ["1"])
@@ -91,6 +91,7 @@ if (whiteOnly !== 1 || whiteAndWholemeal !== 0 || wholemealOnly !== 0) {
 
 console.log("PASS: synthetic 15-component target-profile input is aggregated from the 82-field map.");
 console.log("PASS: component intakes match all 15 expected frozen target values.");
-console.log(`PASS: RWDID=${result.rwdid.toFixed(4)}; RWDID-C=${result.rwdid_c.toFixed(2)}.`);
+console.log("PASS: RWDID-C uses the separate continuous-component beta weights and 0-1 scale.");
+console.log(`PASS: RWDID=${result.rwdid.toFixed(4)}; RWDID-C=${result.rwdid_c.toFixed(4)}.`);
 console.log("PASS: bread-roll amount is included only for a White-only Field 20094 response.");
 console.log("NOTE: This is a deterministic algorithm test, not dietary advice or a clinical risk assessment.");

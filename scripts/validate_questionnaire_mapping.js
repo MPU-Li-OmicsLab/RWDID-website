@@ -20,6 +20,22 @@ assert(Array.isArray(mapping) && mapping.length === 82, "Expected exactly 82 act
 assert(new Set(mapping.map(x => Number(x.field_id))).size === 82, "Field IDs must be unique.");
 assert(new Set(mapping.map(x => x.component_key)).size === 15, "Expected 15 dietary components.");
 assert(Array.isArray(params.components) && params.components.length === 15, "Expected 15 frozen score components.");
+assert(Number.isFinite(Number(params.beta_sum)), "Missing binary RWDID beta denominator.");
+assert(Number.isFinite(Number(params.continuous_beta_sum)), "Missing continuous RWDID-C beta denominator.");
+assert(params.continuous_beta_model_n === 76578, "Unexpected continuous-beta training sample size.");
+assert(params.continuous_beta_model_events === 2122, "Unexpected continuous-beta training event count.");
+assert(params.components.every(c => Number.isFinite(Number(c.continuous_beta))),
+  "Every component must have its own continuous-component beta coefficient.");
+assert(params.components.every(c => Number.isFinite(Number(c.continuous_beta_weight))),
+  "Every component must have its own normalized continuous beta weight.");
+const binaryWeightSum = params.components.reduce((sum, c) => sum + Number(c.beta) / Number(params.beta_sum), 0);
+const continuousWeightSum = params.components.reduce((sum, c) => sum + Number(c.continuous_beta) / Number(params.continuous_beta_sum), 0);
+assert(Math.abs(binaryWeightSum - 1) < 1e-8, "Binary normalized beta weights must sum to one.");
+assert(Math.abs(continuousWeightSum - 1) < 1e-8, "Continuous normalized beta weights must sum to one.");
+assert(params.components.every(c => Number(c.beta) / Number(params.beta_sum) >= 0),
+  "Binary normalized beta weights must be non-negative.");
+assert(params.components.every(c => Number(c.continuous_beta) / Number(params.continuous_beta_sum) >= 0),
+  "Continuous normalized beta weights must be non-negative.");
 
 const categorical = mapping.filter(x => Number(x.encoding_id) !== 0);
 const continuous = mapping.filter(x => Number(x.encoding_id) === 0);
@@ -80,7 +96,7 @@ const scoring = require(path.join(root, "assets/scoring.js"));
 const zeroIntakes = Object.fromEntries(params.components.map(x => [x.food, 0]));
 const smoke = scoring.calculateScores(zeroIntakes, params);
 assert(smoke.rwdid >= 0 && smoke.rwdid <= 1, "RWDID smoke score outside 0–1.");
-assert(smoke.rwdid_c >= 0 && smoke.rwdid_c <= 15, "RWDID-C smoke score outside 0–15.");
+assert(smoke.rwdid_c >= 0 && smoke.rwdid_c <= 1, "RWDID-C smoke score outside 0–1.");
 
 assert(scoring.selectorGatedIntake(breadRoll, "1", ["1"]) === 1,
   "Exact White-only selection must include one roll amount.");
@@ -104,4 +120,6 @@ console.log("PASS: 15 components, item-specific UKB options, no synthetic zero r
 console.log("PASS: Data-Coding 100001 discrepancy documented and mapped as frozen R code.");
 console.log("PASS: Field 101160 is linked to Field 20094 (Data-Coding 81) with all five multiple-response types.");
 console.log("PASS: White-only exact selector gate; non-White and multi-type responses are not counted.");
+console.log("PASS: separate binary and continuous beta weights both normalize to one.");
+console.log("PASS: RWDID and beta-weighted RWDID-C both remain within 0–1.");
 console.log("PASS: exact cols4all friendly13 asset and scoring-engine smoke test.");
