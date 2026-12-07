@@ -97,7 +97,7 @@
           <label class="amount-label" for="${id}">How many bread rolls/baps/buns/bagels did you consume?</label>
           <select class="answer response-input derived-bread-input" id="${id}"
             data-item-id="${itemId}" disabled>
-            <option value="">Select UKB response</option>
+            <option value="">Select response</option>
             ${amountOptions}
           </select>
         </div>
@@ -129,7 +129,7 @@
         <label class="amount-label" for="${id}">Amount consumed</label>
         <select class="answer response-input" id="${id}"
           data-item-id="${itemId}" disabled>
-          <option value="">Select UKB response</option>
+          <option value="">Select response</option>
           ${options}
         </select>
       </div>
