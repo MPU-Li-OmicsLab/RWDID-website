@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Scoring formulas and frozen component parameters for RWDID and RWDID-C.">
+  <meta name="rwdid-build" content="8.1.0">
   <title>RWDID | Methods</title>
-  <link rel="stylesheet" href="assets/styles.css?v=7.0.0">
-  <script defer src="assets/palette.js?v=7.0.0"></script>
-  <script defer src="assets/methods.js?v=7.0.0"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=8.1.0">
+  <script defer src="assets/palette.js?v=8.1.0"></script>
+  <script defer src="assets/methods.js?v=8.1.0"></script>
 </head>
 <body>
 <header class="topbar"><div class="container nav">
@@ -15,7 +16,7 @@
   <nav class="nav-links" aria-label="Main navigation">
     <a href="index.html">Calculator</a><a href="methods.html" aria-current="page">Methods</a>
     <a href="resources.html">Analysis code</a><a href="input-guide.html">Input guide</a>
-    <span class="local-pill"><i class="local-dot"></i> Local processing</span>
+    <span class="local-pill"><i class="local-dot"></i> Local processing <b class="build-version">V8.1.0</b></span>
   </nav>
 </div></header>
 <div id="boot-state" class="boot-state">Loading methods…</div>
@@ -31,27 +32,27 @@
         <div class="method-label">Primary score · β-weighted</div>
         <h2>RWDID</h2>
         <div class="formula">RWDID = Σ(S<sub>i</sub> × β<sub>i</sub>) / Σβ<sub>i</sub></div>
-        <p>Fifteen binary component indicators are combined using mutually adjusted Model 3 Cox coefficients estimated in the training cohort.</p>
+        <p>Fifteen binary component indicators were entered simultaneously into a mutually adjusted Cox model using the 21-covariate Model 2 adjustment set in the UK Biobank training cohort. The resulting training-derived coefficients are used to calculate the primary score.</p>
         <ul><li>15 binary components</li><li>Training-derived β weights</li><li>Range: 0–1</li></ul>
       </article>
       <article class="method-card">
-        <div class="method-label">Complementary score · equal-weight</div>
+        <div class="method-label">Complementary score · independently β-weighted</div>
         <h2>RWDID-C</h2>
-        <div class="formula">RWDID-C = Σ C<sub>i</sub></div>
-        <p>Each component is mapped to a proportional score from 0 to 1 using its frozen target interval and training P1–P99 support.</p>
-        <ul><li>15 continuous component scores</li><li>Equal weights</li><li>Range: 0–15</li></ul>
+        <div class="formula">RWDID-C = Σ(C<sub>i</sub> × β<sub>i</sub><sup>(C)</sup>) / Σβ<sub>i</sub><sup>(C)</sup></div>
+        <p>Each component is first mapped to a proportional score from 0 to 1 using its frozen target interval and training P1–P99 support. These 15 continuous scores were entered simultaneously into a separate mutually adjusted Cox model using the same 21-covariate Model 2 adjustment set. This model provides a distinct set of continuous-component coefficients.</p>
+        <ul><li>15 continuous component scores</li><li>Independent continuous-component β weights</li><li>Range: 0–1</li></ul>
       </article>
     </div>
 
     <h2 class="section-title-small">Frozen component parameters</h2>
-    <p class="section-intro">The exact parameters used by the browser calculator. <span id="parameter-version"></span></p>
+    <p class="section-intro">The exact parameters used by the browser calculator. Both coefficient sets were estimated in the UK Biobank training cohort using the 21-covariate Model 2 adjustment set; the binary and continuous coefficients were estimated separately. <span id="parameter-version"></span></p>
     <div class="table-wrap">
       <table class="parameter-table">
-        <thead><tr><th>Component</th><th>Binary interval</th><th>Training β</th><th>Weight</th><th>RWDID-C target</th><th>Training P1–P99</th></tr></thead>
-        <tbody id="parameter-table-body"><tr><td colspan="6">Loading…</td></tr></tbody>
+        <thead><tr><th>Component</th><th>Binary interval</th><th>β (RWDID; Model 2)</th><th>Weight (RWDID)</th><th>RWDID-C target</th><th>Training P1–P99</th><th>β (RWDID-C; Model 2)</th><th>Weight (RWDID-C)</th></tr></thead>
+        <tbody id="parameter-table-body"><tr><td colspan="8">Loading…</td></tr></tbody>
       </table>
     </div>
-    <div class="callout">Research use only. RWDID and RWDID-C are not clinical risk calculators, diagnostic tools or prescriptive dietary recommendations. Missing intakes are not imputed.</div>
+    <div class="callout">Model 2 includes 21 demographic, lifestyle and health-related covariates. The full variable list is available in the <a href="data/model2_covariates.csv" download>Model 2 covariate specification</a>. For each score, the 15 coefficients are normalized by their own algebraic sum. In the supplied training results, both coefficient sets are negative, so the normalized weights are non-negative and sum to one. Research use only: neither score is a clinical risk calculator, diagnostic tool or prescriptive dietary recommendation. Missing intakes are not imputed.</div>
     <p class="section-intro" style="margin-top:14px"><a href="index.html#calculator">← Return to calculator</a></p>
   </div></section>
 </main>

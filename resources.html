@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Complete consolidated analysis code and supporting data files for RWDID.">
+  <meta name="rwdid-build" content="8.1.0">
   <title>RWDID | Analysis Code</title>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script defer src="assets/palette.js"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=8.1.0">
+  <script defer src="assets/palette.js?v=8.1.0"></script>
 </head>
 <body>
 <header class="topbar"><div class="container nav">
@@ -15,7 +16,7 @@
     <a href="index.html">Calculator</a><a href="methods.html">Methods</a>
     <a href="resources.html" aria-current="page">Analysis code</a><a href="input-guide.html">Input guide</a>
         <a href="docs/ukb_questionnaire_response_mapping.md">Full 82-field response mapping</a>
-    <span class="local-pill"><i class="local-dot"></i> Local processing</span>
+    <span class="local-pill"><i class="local-dot"></i> Local processing <b class="build-version">V8.1.0</b></span>
   </nav>
 </div></header>
 <div id="boot-state" class="boot-state" hidden>Loading…</div>
@@ -23,14 +24,25 @@
   <section class="page-hero"><div class="container">
     <div class="eyebrow">Research transparency</div>
     <h1>Analysis code &amp; data</h1>
-    <p>One consolidated source file documents the research pipeline. Supporting files are provided for transparency and reproducibility.</p>
+    <p>The analysis scripts document score construction and validation. Aggregate coefficient, parameter and quality-control files are provided for transparency and reproducibility.</p>
   </div></section>
   <section class="content-section"><div class="container">
     <article class="resource-card">
       <h2>Complete consolidated analysis code</h2>
-      <p>Single R source file containing the 11 ordered analysis blocks, from dietary preparation and interval derivation to RWDID scoring and held-out validation.</p>
-      <div class="resource-links"><a href="analysis_code/RWDID_complete_analysis.R" download>Download RWDID_complete_analysis.R</a></div>
+      <p>The consolidated source covers dietary preparation, the frozen cohort split, food-group analyses, interval derivation, binary RWDID construction and held-out validation. Its equal-weight 0–15 continuous total is a separate sensitivity score, not RWDID-C.</p>
+      <div class="resource-links"><a href="analysis_code/RWDID_complete_analysis.R" download>Download consolidated R analysis source</a></div>
     </article>
+
+    <article class="resource-card" style="margin-top:9px">
+      <h2>Model 2 beta-weighted score construction and validation</h2>
+      <p>The binary RWDID and continuous RWDID-C coefficient models use the same 21-covariate Model 2 adjustment set. The continuous model estimates its own 15 coefficients in the training cohort; the validation script applies the frozen coefficients to the held-out test cohort.</p>
+      <div class="resource-links">
+        <a href="analysis_code/RWDID_C_continuous_beta_weighted_training_Model2.R" download>Continuous RWDID-C training script (Model 2)</a>
+        <a href="analysis_code/RWDID_C_continuous_beta_weighted_validation_Model2.R" download>Continuous RWDID-C held-out validation script (Model 2)</a>
+        <a href="data/model2_covariates.csv" download>Model 2 covariate specification (CSV)</a>
+      </div>
+    </article>
+
     <h2 class="section-title-small">Supporting files</h2>
     <article class="resource-card">
       <h2>Questionnaire mapping</h2>
@@ -46,8 +58,14 @@
       <div class="resource-links">
         <a href="data/rwdid_parameters.json" download>Combined parameters (JSON)</a>
         <a href="data/RWDID_binary_scoring_rules_15_components.csv" download>Binary rules (CSV)</a>
-        <a href="data/beta_coefficients_training.csv" download>Training β coefficients (CSV)</a>
-        <a href="data/Table_Sx_continuous_scoring_parameters_15.csv" download>RWDID-C parameters (CSV)</a>
+        <a href="data/beta_coefficients_training.csv" download>Binary RWDID Model 2 training β coefficients (CSV)</a>
+        <a href="data/beta_coefficients_training_continuous.csv" download>Continuous RWDID-C Model 2 training β coefficients (CSV)</a>
+        <a href="data/beta_weight_audit_continuous.csv" download>Continuous β weight audit (CSV)</a>
+        <a href="data/diet_score_scaling_parameters_continuous.csv" download>Continuous RWDID-C scaling parameters (CSV)</a>
+        <a href="data/Table_Sx_continuous_scoring_parameters_15.csv" download>RWDID-C component scoring rules (CSV)</a>
+        <a href="data/continuous_beta_analysis_QC.csv" download>Continuous Model 2 β model quality-control checks (CSV)</a>
+        <a href="data/continuous_beta_model_sample_summary.csv" download>Continuous β model sample summary (CSV)</a>
+        <a href="data/continuous_beta_association_results.csv" download>Continuous β-weighted score association summary (CSV)</a>
         <a href="data/training_only_P1_P99_support.csv" download>Training P1–P99 support (CSV)</a>
       </div>
     </article>

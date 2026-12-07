@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browser-based calculator for the 15-component Risk-Weighted Dietary Index (RWDID) and its continuous companion score.">
+  <meta name="description" content="Browser-based calculator for the 15-component binary RWDID and continuous beta-weighted RWDID-C.">
   <meta name="theme-color" content="#ffffff">
-  <meta name="rwdid-build" content="7.0.0">
+  <meta name="rwdid-build" content="8.1.0">
   <title>RWDID | Dietary Index Calculator</title>
-  <link rel="stylesheet" href="assets/styles.css?v=7.0.0">
-  <script defer src="assets/palette.js?v=7.0.0"></script>
-  <script defer src="assets/scoring.js?v=7.0.0"></script>
-  <script defer src="assets/app.js?v=7.0.0"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=8.1.0">
+  <script defer src="assets/palette.js?v=8.1.0"></script>
+  <script defer src="assets/scoring.js?v=8.1.0"></script>
+  <script defer src="assets/app.js?v=8.1.0"></script>
 </head>
 <body>
 <header class="topbar">
@@ -23,7 +23,7 @@
       <a href="methods.html">Methods</a>
       <a href="resources.html">Analysis code</a>
       <a href="input-guide.html">Input guide</a>
-      <span class="local-pill"><i class="local-dot"></i> Local processing <b class="build-version">V7.0.0</b></span>
+      <span class="local-pill"><i class="local-dot"></i> Local processing <b class="build-version">V8.1.0</b></span>
     </nav>
   </div>
 </header>
@@ -81,9 +81,9 @@
                 <div class="score-bar"><i id="rwdid-bar"></i></div>
               </article>
               <article class="score-card score-card-secondary">
-                <div class="score-label">RWDID-C · Continuous equal-weight</div>
+                <div class="score-label">RWDID-C · Continuous β-weighted</div>
                 <div id="rwdidc-value" class="score-value">—</div>
-                <div class="score-scale">Range 0–15</div>
+                <div class="score-scale">Range 0–1</div>
                 <div class="score-bar"><i id="rwdidc-bar"></i></div>
               </article>
             </div>
@@ -92,7 +92,7 @@
               <summary>View component-level results</summary>
               <div class="table-wrap">
                 <table class="result-table">
-                  <thead><tr><th>Component</th><th>Intake/day</th><th>Binary</th><th>β</th><th>Weight</th><th>RWDID-C</th></tr></thead>
+                  <thead><tr><th>Component</th><th>Intake/day</th><th>Binary</th><th>β (RWDID; Model 2)</th><th>Weight (RWDID)</th><th>Continuous</th><th>β (RWDID-C; Model 2)</th><th>Weight (RWDID-C)</th></tr></thead>
                   <tbody id="component-results-body"></tbody>
                 </table>
               </div>
@@ -118,7 +118,7 @@
           <section class="side-card score-key">
             <h3>Scores</h3>
             <div class="score-mini"><strong>RWDID</strong><span>0–1</span></div>
-            <div class="score-mini"><strong>RWDID-C</strong><span>0–15</span></div>
+            <div class="score-mini"><strong>RWDID-C</strong><span>0–1</span></div>
             <a class="side-link" href="methods.html">Scoring methods</a>
           </section>
 
