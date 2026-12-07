@@ -1,3 +1,5 @@
+> **Historical note:** This document describes V7.0.0. Its equal-weight 0–15 RWDID-C description is superseded by V8.1.0, which uses the separate continuous beta-weighted 0–1 formula. See `docs/QA_REPORT_V8.md` and `docs/scoring_methods.md` for the current definition.
+
 # RWDID Website V7.0.0 — Bread-roll selector deployment fix
 
 ## Reason for revision
